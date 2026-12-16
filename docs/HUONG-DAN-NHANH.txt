@@ -1,0 +1,35 @@
+HOLO Center - HƯỚNG DẪN NHANH (bản chạy trên máy Windows)
+==========================================================
+
+1. KHỞI ĐỘNG
+   - Bấm biểu tượng "HOLO Center" trên màn hình. Cửa sổ ứng dụng tự mở.
+   - Biểu tượng nhỏ ở khay hệ thống (góc phải thanh tác vụ): bấm đúp để mở lại
+     cửa sổ; chuột phải để Sao lưu ngay / Mở thư mục dữ liệu / Thoát.
+   - Muốn dùng Chrome: chuột phải biểu tượng khay > Mở bằng trình duyệt (hoặc
+     Sao chép địa chỉ rồi dán vào trình duyệt). Chỉ mở được trên chính máy này;
+     điện thoại, máy tính bảng trong trung tâm cùng dùng thì bật truy cập qua Wi-Fi
+     (mạng LAN), hoặc cài bản máy chủ (VPS), xem docs/04-cai-dat-vps.md.
+   - Lần đầu: tạo tài khoản chủ trung tâm.
+
+2. BẮT ĐẦU
+   - Cài đặt > Trung tâm & chính sách: tên trung tâm, địa chỉ, số điện thoại,
+     tỷ lệ hoàn phí, giảm giá tối đa, ngày nghỉ lễ.
+   - Khóa học & phòng: khai khóa học (số buổi, học phí), phòng học, chi nhánh.
+   - Nhân sự: giáo viên (đơn giá dạy), giáo vụ, thu ngân; tạo tài khoản khi
+     người đó cần đăng nhập.
+   - Lớp học > Mở lớp mới > Sinh lịch học. Phần mềm chặn trùng phòng, trùng
+     giáo viên.
+   - Học viên > Thêm học viên > Ghi danh vào lớp > Thu tiền.
+   - Lịch học: bấm buổi để điểm danh; vắng có phép thì xếp học bù.
+   - Học phí: công nợ, phiếu thu chi, lập học phí tháng.
+
+3. DỮ LIỆU & SAO LƯU
+   - Dữ liệu nằm ở %LOCALAPPDATA%\CenterHoloAI\data (bản portable: thư mục
+     data cạnh CenterHoloAI.exe).
+   - Tự sao lưu mỗi ngày và mỗi lần thoát, vào thư mục data\backups.
+   - Khi chuyển sang máy khác: chép nguyên thư mục data (gồm cả file secret.key).
+
+4. GỠ CÀI ĐẶT
+   - Bộ cài hỏi có xóa dữ liệu không. Chọn Không nếu sẽ cài lại.
+
+Mã nguồn và giấy phép: GPL-3.0-or-later, xem LICENSE.txt và README.
