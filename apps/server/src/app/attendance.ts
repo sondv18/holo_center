@@ -32,6 +32,9 @@ function rosterOf(ctx: AppContext, s: Row): Map<string, RosterEntry> {
   return out;
 }
 
+/** 2026-12-02 → 02/12/2026 (chuỗi hiển thị trong danh sách điểm danh / học bù). */
+const viDay = (d: string): string => `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}`;
+
 export function sessionDetail(ctx: AppContext, actor: Actor, id: string): SessionDetailDto {
   requirePerm(actor, 'class.view');
   const s = loadSession(ctx, actor, id);
@@ -45,7 +48,7 @@ export function sessionDetail(ctx: AppContext, actor: Actor, id: string): Sessio
     let makeupInfo: string | null = null;
     if (r.makeupOf) {
       const o = ctx.db.get<Row>('SELECT s.day, s.start_min, c.code FROM attendance a JOIN class_sessions s ON s.id = a.session_id JOIN classes c ON c.id = s.class_id WHERE a.id = ?', r.makeupOf);
-      if (o) makeupInfo = `${o.code} ${o.day} ${minToHm(o.start_min)}`;
+      if (o) makeupInfo = `${o.code} ${viDay(o.day)} ${minToHm(o.start_min)}`;
     }
     roster.push({
       studentId: r.studentId,
@@ -176,7 +179,7 @@ export function makeupCandidates(ctx: AppContext, actor: Actor, sessionId: strin
       sessionId,
       sessionId,
     )
-    .map((r) => ({ attendanceId: r.id, studentId: r.student_id, studentName: r.name, studentCode: r.code, from: `${r.class_code} ${r.day} ${minToHm(r.start_min)}` }));
+    .map((r) => ({ attendanceId: r.id, studentId: r.student_id, studentName: r.name, studentCode: r.code, from: `${r.class_code} ${viDay(r.day)} ${minToHm(r.start_min)}` }));
 }
 
 /** BR-14: xếp học bù một buổi vắng có phép vào buổi khác cùng khóa, mỗi buổi vắng bù một lần. */
