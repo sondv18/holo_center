@@ -960,4 +960,7 @@ export const EN: Record<string, string> = {
   // Lõi giáo dục
   'Chỉ đổi ngôn ngữ của menu, nút bấm, thông báo; không đổi tên khóa học, tên học viên đã nhập.': 'Changes the language of menus, buttons and messages only; course and student names you entered stay as they are.',
   'Dữ liệu nằm trên máy hoặc máy chủ của bạn, tác giả không thu thập và không truy cập được. Bạn có trách nhiệm bảo vệ dữ liệu cá nhân của học viên, phụ huynh, nhân viên theo pháp luật.': 'Your data stays on your own computer or server; the authors do not collect it and cannot access it. You are responsible for protecting the personal data of your students, parents and staff as required by law.',
+
+  // Module Hướng dẫn
+  'Hướng dẫn': 'Guide',
 };
