@@ -78,3 +78,19 @@ describe('backup', () => {
     copy.close();
   });
 });
+
+describe('deploy/install.sh', () => {
+  it('ghi vào .env đúng các biến docker-compose.yml cần (không sót tiền tố của khuôn khác)', () => {
+    const read = (f: string) => fs.readFileSync(path.join(__dirname, '..', 'deploy', f), 'utf8');
+    const install = read('install.sh');
+    const compose = read('docker-compose.yml');
+    const printf = install.match(/printf '([^']*)'[^\n]*> \.env/);
+    expect(printf).toBeTruthy();
+    const written = [...printf![1]!.matchAll(/(?:^|\\n)([A-Z_]+)=/g)].map((m) => m[1]!);
+    const used = new Set([...compose.matchAll(/\$\{([A-Z_]+)/g)].map((m) => m[1]!));
+    const required = [...compose.matchAll(/\$\{([A-Z_]+):\?/g)].map((m) => m[1]!);
+    expect(written.filter((v) => !used.has(v))).toEqual([]);
+    expect(required.filter((v) => !written.includes(v))).toEqual([]);
+    expect(read('.env.example').match(/^[A-Z_]+(?==)/gm)!.filter((v) => !used.has(v))).toEqual([]);
+  });
+});
