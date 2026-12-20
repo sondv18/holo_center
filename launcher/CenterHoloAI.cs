@@ -17,7 +17,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("HOLO Center")]
 [assembly: AssemblyProduct("HOLO Center")]
-[assembly: AssemblyDescription("Quan ly quan cat toc - GPL-3.0-or-later")]
+[assembly: AssemblyDescription("Quan ly trung tam ngoai ngu, dao tao - GPL-3.0-or-later")]
 [assembly: AssemblyCopyright("HOLO Center contributors - GPL-3.0-or-later")]
 
 namespace CenterHoloAI
