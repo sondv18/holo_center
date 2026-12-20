@@ -1,6 +1,6 @@
 {
   "name": "holo-center",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "HOLO Center - quản lý trung tâm ngoại ngữ, đào tạo: lớp, lịch học, điểm danh, học phí, tiền công giáo viên; chạy trên máy hoặc trên VPS",
