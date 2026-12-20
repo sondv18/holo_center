@@ -279,7 +279,7 @@ export const EN: Record<string, string> = {
   'Tất cả': 'All',
 
   // Lương cứng
-  'Lương cứng khai trong hồ sơ ở màn Nhân viên, bảng tiền công tự chia theo số ngày của kỳ.': 'Base salary is set in each profile on the Staff screen; payroll splits it by the days in the period.',
+  'Lương cứng khai trong hồ sơ ở màn Nhân sự, bảng tiền công tự chia theo số ngày của kỳ.': 'Base salary is set in each profile on the Staff screen; payroll splits it by the days in the period.',
   'Lương cứng mỗi tháng (đồng)': 'Monthly base salary (VND)',
   'Không có': 'None',
   'Áp dụng từ ngày': 'Effective from',
