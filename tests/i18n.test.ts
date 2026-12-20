@@ -41,4 +41,15 @@ describe('i18n', () => {
     }
     expect([...missing]).toEqual([]);
   });
+
+  it('mọi câu trong từ điển đều còn được dùng (không sót câu của khuôn khác: thợ, xoay tua, quán…)', () => {
+    const root = path.resolve(__dirname, '..');
+    const src = ['apps/web/src', 'apps/server/src', 'packages/shared/src']
+      .flatMap((d) => files(path.join(root, d)))
+      .filter((f) => !f.endsWith(path.join('i18n', 'en.ts')))
+      .map((f) => fs.readFileSync(f, 'utf8'))
+      .join('\n');
+    const unused = Object.keys(EN).filter((k) => !src.includes(k) && !src.includes(k.replace(/'/g, "\\'")));
+    expect(unused).toEqual([]);
+  });
 });
