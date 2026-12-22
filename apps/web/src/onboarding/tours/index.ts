@@ -328,18 +328,17 @@ const payroll: TourDef = {
   routes: ['/payroll'],
   steps: [
     {
-      target: 'payroll-period',
-      route: '/payroll',
-      title: 'Chọn kỳ',
-      body: 'Chọn tháng này, tháng trước hoặc khoảng ngày tùy ý để xem tiền công.',
-      side: 'bottom',
-    },
-    {
       target: 'payroll-table',
-      optional: true,
+      route: '/payroll',
       title: 'Tiền công từng người',
       body: 'Còn nhận = tiền dạy + lương cứng + thưởng − phạt − tạm ứng. Tiền dạy tính theo buổi đã điểm danh với đơn giá lúc dạy; lương cứng chia theo số ngày của kỳ. Giáo viên chỉ thấy dòng của mình.',
       side: 'top',
+    },
+    {
+      target: 'payroll-period',
+      title: 'Chọn kỳ',
+      body: 'Chọn tháng này, tháng trước hoặc khoảng ngày tùy ý để xem tiền công.',
+      side: 'bottom',
     },
     {
       target: 'payroll-actions',

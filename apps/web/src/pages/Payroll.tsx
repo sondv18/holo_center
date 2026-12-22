@@ -85,7 +85,7 @@ export default function Payroll() {
         {t('Kỳ')} {p.from} → {p.to}
       </div>
       {q.error ? (
-        <Card>
+        <Card tour="payroll-table">
           <Empty title={errMsg(q.error)} />
         </Card>
       ) : !d ? (
