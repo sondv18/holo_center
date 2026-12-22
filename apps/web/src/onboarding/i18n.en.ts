@@ -138,6 +138,48 @@ const en: Record<string, string> = {
     'Find a student and see the total owed. Collect payment from the student record ("Collect" button): cash, VietQR transfer or card, with 58/80 mm receipts.',
   'Xuất Excel': 'Export to Excel',
   'Tải danh sách công nợ về máy để gọi nhắc phụ huynh hoặc gửi kế toán.': 'Download the balance list to remind parents or send to your accountant.',
+  // Tour: Nhân sự
+  'Nhân sự': 'Staff',
+  'Giáo viên và đơn giá dạy, lương cứng, tài khoản đăng nhập theo vai trò.': 'Teachers and teaching rates, base salaries, role-based sign-in accounts.',
+  'Thêm nhân sự': 'Add staff',
+  'Thêm giáo viên kèm đơn giá dạy theo buổi hoặc theo giờ để mở lớp và tính tiền công. Quản lý, giáo vụ, thu ngân cũng khai ở đây để lưu số điện thoại, lương cứng.':
+    'Add teachers with a per-session or hourly rate so you can assign classes and calculate pay. Managers, academic staff and cashiers are added here too, to keep their phone numbers and base salaries.',
+  'Danh sách nhân sự': 'Staff list',
+  'Bấm vào một người để sửa đơn giá, lương cứng (chọn ngày áp dụng khi đổi mức) hoặc tạo tài khoản đăng nhập. Chỉ tạo tài khoản khi người đó cần dùng phần mềm; giáo viên đăng nhập để xem lịch dạy, điểm danh và tiền công của mình.':
+    'Click a person to change their rate, base salary (pick an effective date when it changes) or create a sign-in account. Only create an account if they need the software; teachers sign in to see their schedule, take attendance and check their own pay.',
+  'Người nghỉ việc': 'Staff who leave',
+  'Người nghỉ việc thì bỏ chọn Đang làm thay vì xóa: lịch sử lớp, điểm danh và tiền công vẫn giữ, tài khoản tự khóa đăng nhập.':
+    'When someone leaves, untick Working instead of deleting them: class, attendance and pay history are kept and their account can no longer sign in.',
+  // Tour: Thu chi
+  'Thu chi và kiểm két': 'Cash book and till count',
+  'Thu chi': 'Cash book',
+  'Sổ quỹ tiền mặt theo ngày, phiếu thu chi khác, kiểm két cuối ngày.': 'Daily cash book, other income and expenses, end-of-day till count.',
+  'Sổ quỹ tiền mặt': 'Cash book',
+  'Tiền mặt của phiếu thu học phí và phiếu chi hoàn phí tự vào sổ. Tồn đầu lấy từ lần kiểm két trước, cộng thu, trừ chi ra tồn cuối dự kiến. Dòng dưới cùng là tiền chuyển khoản, thẻ trong ngày để đối chiếu sao kê.':
+    'Cash from tuition receipts and refunds is recorded automatically. Opening balance comes from the last till count; add income, subtract expenses to get the expected closing balance. The bottom line shows the day\'s transfers and card payments to match against your bank statement.',
+  'Chọn ngày': 'Pick a day',
+  'Mặc định là hôm nay. Chọn ngày khác để xem lại sổ quỹ và phiếu thu chi của ngày đó.': 'Today by default. Pick another day to review its cash book and entries.',
+  'Phiếu thu, phiếu chi khác': 'Other income and expenses',
+  'Ghi các khoản ngoài học phí: bán giáo trình, tiền điện nước, văn phòng phẩm, thuê mặt bằng, ứng lương bằng tiền mặt. Chọn nhóm có sẵn hoặc gõ nhóm khác.':
+    'Record anything besides tuition: textbook sales, utilities, stationery, rent, cash salary advances. Pick a preset group or type your own.',
+  'Kiểm két cuối ngày': 'End-of-day till count',
+  'Đếm tiền mặt thật trong két và nhập vào, phần mềm báo khớp, thừa hay thiếu so với sổ. Số đếm được là tồn đầu của ngày hôm sau.':
+    'Count the actual cash in the till and enter it; the software shows whether it matches, is over or short against the book. The counted amount becomes the next day\'s opening balance.',
+  'Phiếu thu chi trong ngày': 'Today\'s entries',
+  'Các phiếu đã ghi trong ngày, có người ghi và cách trả. Ghi nhầm thì xóa và ghi lại.': 'Entries recorded for the day, with who recorded them and the payment method. Delete and re-enter a mistake.',
+  // Tour: Tiền công
+  'Tiền công': 'Teacher pay',
+  'Tiền dạy theo buổi đã điểm danh, lương cứng, thưởng, phạt, tạm ứng, chốt kỳ.': 'Teaching pay from attended sessions, base salary, bonuses, penalties, advances, closing a period.',
+  'Chọn kỳ': 'Pick a period',
+  'Chọn tháng này, tháng trước hoặc khoảng ngày tùy ý để xem tiền công.': 'Choose this month, last month or any date range to see pay.',
+  'Tiền công từng người': 'Pay per person',
+  'Còn nhận = tiền dạy + lương cứng + thưởng − phạt − tạm ứng. Tiền dạy tính theo buổi đã điểm danh với đơn giá lúc dạy; lương cứng chia theo số ngày của kỳ. Giáo viên chỉ thấy dòng của mình.':
+    'Net pay = teaching pay + base salary + bonuses − penalties − advances. Teaching pay counts attended sessions at the rate in effect when taught; base salary is prorated by the days in the period. Teachers only see their own row.',
+  'Điều chỉnh, in, xuất Excel': 'Adjust, print, export',
+  'Quản lý ghi thưởng, phạt, tạm ứng cho từng người. In bảng hoặc tải Excel để trả lương. Cuối kỳ chủ trung tâm bấm Chốt kỳ: điểm danh, lịch học và các khoản trong kỳ không sửa được nữa, muốn sửa phải mở chốt có lý do.':
+    'Managers record bonuses, penalties and advances per person. Print the table or download Excel to pay staff. At period end the owner clicks Close period: attendance, schedules and items in the period are locked; reopening requires a reason.',
+  'Khoản điều chỉnh trong kỳ': 'Adjustments this period',
+  'Danh sách thưởng, phạt, tạm ứng đã ghi, có ngày và người ghi. Xóa được khi kỳ chưa chốt.': 'Bonuses, penalties and advances recorded, with date and who recorded them. Can be deleted while the period is open.',
   // Tour: Báo cáo
   'Báo cáo': 'Reports',
   'Thực thu, ghi danh mới, chuyên cần, công nợ; in và xuất Excel.': 'Collections, new enrollments, attendance, balances; print and export to Excel.',

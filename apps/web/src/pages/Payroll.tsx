@@ -58,7 +58,7 @@ export default function Payroll() {
         title={t('Tiền công')}
         subtitle={all ? t('Còn nhận = tiền dạy + lương cứng + thưởng − phạt − tạm ứng. Tiền dạy chốt theo buổi đã điểm danh.') : t('Tiền công của bạn trong kỳ.')}
         actions={
-          <div className="flex flex-wrap gap-2 print:hidden">
+          <div data-tour="payroll-actions" className="flex flex-wrap gap-2 print:hidden">
             {can('payroll.manage') && (
               <Button variant="outline" onClick={() => setAdd(true)}>
                 <Plus size={16} /> {t('Thưởng, phạt, tạm ứng')}
@@ -78,7 +78,7 @@ export default function Payroll() {
           </div>
         }
       />
-      <div className="mb-4 print:hidden">
+      <div data-tour="payroll-period" className="mb-4 print:hidden">
         <PeriodPicker value={p} onChange={setP} />
       </div>
       <div className="mb-3 hidden text-sm print:block">
@@ -103,7 +103,7 @@ export default function Payroll() {
               )}
             </div>
           ))}
-          <Card className="mb-4">
+          <Card tour="payroll-table" className="mb-4">
             <div className="overflow-x-auto">
               <table className="w-full text-sm tabular">
                 <thead className="text-right text-xs text-slate-500">
@@ -146,7 +146,7 @@ export default function Payroll() {
               </table>
             </div>
           </Card>
-          <Card title={t('Khoản điều chỉnh trong kỳ')}>
+          <Card tour="payroll-items" title={t('Khoản điều chỉnh trong kỳ')}>
             {d.items.length === 0 ? (
               <p className="text-sm text-slate-500">{t('Chưa có thưởng, phạt, tạm ứng trong kỳ.')}</p>
             ) : (

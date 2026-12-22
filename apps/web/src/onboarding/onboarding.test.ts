@@ -110,10 +110,10 @@ describe('Storage (localStorage theo tài khoản + cửa hàng)', () => {
 describe('Registry: lọc theo vai trò / quyền / màn', () => {
   const ids = (v: Viewer) => visibleTours(TOURS, v).map((t) => t.id);
 
-  it('giáo viên chỉ thấy Chào mừng và Lịch học; thu ngân thêm học viên, học phí', () => {
-    expect(ids(viewer('teacher'))).toEqual(['welcome', 'schedule']);
-    expect(ids(viewer('cashier'))).toEqual(['welcome', 'students', 'schedule', 'fees']);
-    expect(ids(viewer('academic'))).toEqual(['welcome', 'classes', 'students', 'schedule', 'fees']);
+  it('giáo viên chỉ thấy Chào mừng, Lịch học và Tiền công của mình; thu ngân thêm học viên, học phí, thu chi', () => {
+    expect(ids(viewer('teacher'))).toEqual(['welcome', 'schedule', 'payroll']);
+    expect(ids(viewer('cashier'))).toEqual(['welcome', 'students', 'schedule', 'fees', 'cash', 'payroll']);
+    expect(ids(viewer('academic'))).toEqual(['welcome', 'classes', 'students', 'schedule', 'fees', 'payroll']);
   });
   it('quản lý không thấy tour cần quyền cài đặt', () => {
     const m = ids(viewer('manager'));
@@ -162,11 +162,11 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
   const tourOf = (id: string) => TOURS.find((x) => x.id === id)!;
 
   it('thứ tự nghiệp vụ trung tâm; màn không có quyền bị bỏ qua', () => {
-    expect(ids(viewer('owner'))).toEqual(['welcome', 'center-info', 'catalog', 'classes', 'students', 'schedule', 'fees', 'reports']);
-    expect(ids(viewer('manager'))).toEqual(['welcome', 'catalog', 'classes', 'students', 'schedule', 'fees', 'reports']);
-    expect(ids(viewer('academic'))).toEqual(['welcome', 'classes', 'students', 'schedule', 'fees']);
-    expect(ids(viewer('cashier'))).toEqual(['welcome', 'students', 'schedule', 'fees']);
-    expect(ids(viewer('teacher'))).toEqual(['welcome', 'schedule']);
+    expect(ids(viewer('owner'))).toEqual(['welcome', 'center-info', 'catalog', 'staff', 'classes', 'students', 'schedule', 'fees', 'cash', 'payroll', 'reports']);
+    expect(ids(viewer('manager'))).toEqual(['welcome', 'catalog', 'staff', 'classes', 'students', 'schedule', 'fees', 'cash', 'payroll', 'reports']);
+    expect(ids(viewer('academic'))).toEqual(['welcome', 'classes', 'students', 'schedule', 'fees', 'payroll']);
+    expect(ids(viewer('cashier'))).toEqual(['welcome', 'students', 'schedule', 'fees', 'cash', 'payroll']);
+    expect(ids(viewer('teacher'))).toEqual(['welcome', 'schedule', 'payroll']);
     expect(journeySegments({ id: 'x', title: '', summary: '', tourIds: ['khong-co', 'schedule'] }, TOURS, viewer('teacher')).map((x) => x.id)).toEqual(['schedule']);
   });
 
@@ -179,11 +179,13 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
     expect(prevPos(lens, { seg: 0, step: 0 })).toBeNull();
   });
 
-  it('bắt đầu từ màn hiện tại (nút ❓ ở màn 4 chạy màn 4 → hết)', () => {
+  it('bắt đầu từ màn hiện tại (nút ❓ ở màn 5 chạy màn 5 → hết)', () => {
     const segs = journeySegments(FULL_JOURNEY, TOURS, viewer('owner'));
     expect(segmentForRoute(segs, '/catalog')).toBe(2);
-    expect(segmentForRoute(segs, '/classes')).toBe(3);
-    expect(segmentForRoute(segs, '/students/abc')).toBe(4);
+    expect(segmentForRoute(segs, '/staff')).toBe(3);
+    expect(segmentForRoute(segs, '/classes')).toBe(4);
+    expect(segmentForRoute(segs, '/students/abc')).toBe(5);
+    expect(segmentForRoute(segs, '/payroll')).toBe(9);
     expect(segmentForRoute(segs, '/dashboard')).toBe(0);
     expect(segmentForRoute(segs, '/audit')).toBe(-1);
     const st = tourOf('students');
@@ -195,8 +197,8 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
   it('tiếp tục từ chỗ dừng; màn không còn (đổi quyền) => từ đầu', () => {
     const segs = journeySegments(FULL_JOURNEY, TOURS, viewer('owner'));
     const r = (tourId: string, step: number) => ({ journeyId: FULL_JOURNEY.id, tourId, step, at: 1 });
-    expect(resumePosition(segs, r('students', 2), true, FULL_JOURNEY.id)).toEqual({ seg: 4, step: 2 });
-    expect(resumePosition(segs, r('fees', 1), false, FULL_JOURNEY.id)).toEqual({ seg: 6, step: 1 });
+    expect(resumePosition(segs, r('students', 2), true, FULL_JOURNEY.id)).toEqual({ seg: 5, step: 2 });
+    expect(resumePosition(segs, r('fees', 1), false, FULL_JOURNEY.id)).toEqual({ seg: 7, step: 1 });
     const teacher = journeySegments(FULL_JOURNEY, TOURS, viewer('teacher'));
     expect(resumePosition(teacher, r('schedule', 1), true, FULL_JOURNEY.id)).toEqual({ seg: 1, step: 1 });
     expect(resumePosition(teacher, r('fees', 1), true, FULL_JOURNEY.id)).toBeNull();

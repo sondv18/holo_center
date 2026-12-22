@@ -116,6 +116,36 @@ const catalog: TourDef = {
   ],
 };
 
+const staff: TourDef = {
+  id: 'staff',
+  title: 'Nhân sự',
+  screen: 'Nhân sự',
+  summary: 'Giáo viên và đơn giá dạy, lương cứng, tài khoản đăng nhập theo vai trò.',
+  routes: ['/staff'],
+  perms: ['catalog.manage'],
+  steps: [
+    {
+      target: 'staff-add',
+      route: '/staff',
+      title: 'Thêm nhân sự',
+      body: 'Thêm giáo viên kèm đơn giá dạy theo buổi hoặc theo giờ để mở lớp và tính tiền công. Quản lý, giáo vụ, thu ngân cũng khai ở đây để lưu số điện thoại, lương cứng.',
+      side: 'left',
+    },
+    {
+      target: 'staff-list',
+      title: 'Danh sách nhân sự',
+      body: 'Bấm vào một người để sửa đơn giá, lương cứng (chọn ngày áp dụng khi đổi mức) hoặc tạo tài khoản đăng nhập. Chỉ tạo tài khoản khi người đó cần dùng phần mềm; giáo viên đăng nhập để xem lịch dạy, điểm danh và tiền công của mình.',
+      side: 'top',
+    },
+    {
+      target: 'staff-list',
+      title: 'Người nghỉ việc',
+      body: 'Người nghỉ việc thì bỏ chọn Đang làm thay vì xóa: lịch sử lớp, điểm danh và tiền công vẫn giữ, tài khoản tự khóa đăng nhập.',
+      side: 'top',
+    },
+  ],
+};
+
 const classes: TourDef = {
   id: 'classes',
   title: 'Lớp học',
@@ -248,6 +278,85 @@ const fees: TourDef = {
   ],
 };
 
+const cash: TourDef = {
+  id: 'cash',
+  title: 'Thu chi và kiểm két',
+  screen: 'Thu chi',
+  summary: 'Sổ quỹ tiền mặt theo ngày, phiếu thu chi khác, kiểm két cuối ngày.',
+  routes: ['/cash'],
+  perms: ['cash.manage'],
+  steps: [
+    {
+      target: 'cash-book',
+      route: '/cash',
+      title: 'Sổ quỹ tiền mặt',
+      body: 'Tiền mặt của phiếu thu học phí và phiếu chi hoàn phí tự vào sổ. Tồn đầu lấy từ lần kiểm két trước, cộng thu, trừ chi ra tồn cuối dự kiến. Dòng dưới cùng là tiền chuyển khoản, thẻ trong ngày để đối chiếu sao kê.',
+      side: 'right',
+    },
+    {
+      target: 'cash-day',
+      title: 'Chọn ngày',
+      body: 'Mặc định là hôm nay. Chọn ngày khác để xem lại sổ quỹ và phiếu thu chi của ngày đó.',
+      side: 'bottom',
+    },
+    {
+      target: 'cash-entry',
+      title: 'Phiếu thu, phiếu chi khác',
+      body: 'Ghi các khoản ngoài học phí: bán giáo trình, tiền điện nước, văn phòng phẩm, thuê mặt bằng, ứng lương bằng tiền mặt. Chọn nhóm có sẵn hoặc gõ nhóm khác.',
+      side: 'bottom',
+    },
+    {
+      target: 'cash-count',
+      title: 'Kiểm két cuối ngày',
+      body: 'Đếm tiền mặt thật trong két và nhập vào, phần mềm báo khớp, thừa hay thiếu so với sổ. Số đếm được là tồn đầu của ngày hôm sau.',
+      side: 'bottom',
+    },
+    {
+      target: 'cash-entries',
+      title: 'Phiếu thu chi trong ngày',
+      body: 'Các phiếu đã ghi trong ngày, có người ghi và cách trả. Ghi nhầm thì xóa và ghi lại.',
+      side: 'top',
+    },
+  ],
+};
+
+const payroll: TourDef = {
+  id: 'payroll',
+  title: 'Tiền công',
+  screen: 'Tiền công',
+  summary: 'Tiền dạy theo buổi đã điểm danh, lương cứng, thưởng, phạt, tạm ứng, chốt kỳ.',
+  routes: ['/payroll'],
+  steps: [
+    {
+      target: 'payroll-period',
+      route: '/payroll',
+      title: 'Chọn kỳ',
+      body: 'Chọn tháng này, tháng trước hoặc khoảng ngày tùy ý để xem tiền công.',
+      side: 'bottom',
+    },
+    {
+      target: 'payroll-table',
+      optional: true,
+      title: 'Tiền công từng người',
+      body: 'Còn nhận = tiền dạy + lương cứng + thưởng − phạt − tạm ứng. Tiền dạy tính theo buổi đã điểm danh với đơn giá lúc dạy; lương cứng chia theo số ngày của kỳ. Giáo viên chỉ thấy dòng của mình.',
+      side: 'top',
+    },
+    {
+      target: 'payroll-actions',
+      title: 'Điều chỉnh, in, xuất Excel',
+      body: 'Quản lý ghi thưởng, phạt, tạm ứng cho từng người. In bảng hoặc tải Excel để trả lương. Cuối kỳ chủ trung tâm bấm Chốt kỳ: điểm danh, lịch học và các khoản trong kỳ không sửa được nữa, muốn sửa phải mở chốt có lý do.',
+      side: 'bottom',
+    },
+    {
+      target: 'payroll-items',
+      optional: true,
+      title: 'Khoản điều chỉnh trong kỳ',
+      body: 'Danh sách thưởng, phạt, tạm ứng đã ghi, có ngày và người ghi. Xóa được khi kỳ chưa chốt.',
+      side: 'top',
+    },
+  ],
+};
+
 const reports: TourDef = {
   id: 'reports',
   title: 'Báo cáo',
@@ -279,17 +388,17 @@ const reports: TourDef = {
   ],
 };
 
-export const TOURS: TourDef[] = [welcome, centerInfo, catalog, classes, students, schedule, fees, reports];
+export const TOURS: TourDef[] = [welcome, centerInfo, catalog, staff, classes, students, schedule, fees, cash, payroll, reports];
 
 /**
- * Hành trình đầy đủ theo thứ tự nghiệp vụ trung tâm: chuẩn bị (thông tin, khóa học, phòng) → mở lớp → học viên, ghi danh
- * → lịch học, điểm danh → học phí → báo cáo. Màn người dùng không có quyền thì tự bỏ qua (giáo viên: Tổng quan → Lịch học).
+ * Hành trình đầy đủ theo thứ tự nghiệp vụ trung tâm: chuẩn bị (thông tin, khóa học, phòng, nhân sự) → mở lớp → học viên, ghi danh
+ * → lịch học, điểm danh → học phí → thu chi → tiền công → báo cáo. Màn người dùng không có quyền thì tự bỏ qua (giáo viên: Tổng quan → Lịch học → Tiền công).
  */
 export const FULL_JOURNEY: JourneyDef = {
   id: 'journey-full',
   title: 'Hướng dẫn đầy đủ',
   summary: 'Đi lần lượt qua các màn chính, từ chuẩn bị trung tâm, mở lớp, ghi danh tới điểm danh, thu học phí và xem báo cáo.',
-  tourIds: ['welcome', 'center-info', 'catalog', 'classes', 'students', 'schedule', 'fees', 'reports'],
+  tourIds: ['welcome', 'center-info', 'catalog', 'staff', 'classes', 'students', 'schedule', 'fees', 'cash', 'payroll', 'reports'],
   autoStartRoles: ['owner'],
 };
 export const JOURNEYS: JourneyDef[] = [FULL_JOURNEY];
