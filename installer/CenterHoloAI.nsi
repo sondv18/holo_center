@@ -1,6 +1,6 @@
 ﻿; SPDX-License-Identifier: GPL-3.0-or-later
 ; Bộ cài HOLO Center - cài theo người dùng (không cần quyền Administrator)
-; Build: makensis /DVERSION=0.1.8 /DSRCDIR=..\release\CenterHoloAI /DOUTFILE=..\release\CenterHoloAI-0.1.8-Setup.exe CenterHoloAI.nsi
+; Build: makensis /DVERSION=0.1.9 /DSRCDIR=..\release\CenterHoloAI /DOUTFILE=..\release\CenterHoloAI-0.1.9-Setup.exe CenterHoloAI.nsi
 Unicode true
 ManifestDPIAware true
 RequestExecutionLevel user
